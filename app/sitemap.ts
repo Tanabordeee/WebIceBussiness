@@ -3,7 +3,7 @@ import { getBlogs } from "@/lib/blogs";
 import { LANDINGS } from "@/lib/landing";
 import { SITE } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 3600;//
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
