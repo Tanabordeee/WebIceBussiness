@@ -1,353 +1,305 @@
-import { Suspense } from "react";
-import Nav from "./navbar";
-import MapEmbed from "./MapEmbed";
-import TelButton from "./telButton";
-import Footer from "./Footer";
-import CustomerList from "./CustomerList";
+import Link from "next/link";
 import Image from "next/image";
+import Nav from "./navbar";
+import Footer from "./Footer";
+import MapEmbed from "./MapEmbed";
+import StickyCallBar from "./StickyCallBar";
+import CustomerList from "./CustomerList";
+import CallButton from "./CallButton";
+import OpenNow from "./OpenNow";
+import OrderHelper from "./OrderHelper";
+import Reviews from "./Reviews";
+import { getBlogs } from "@/lib/blogs";
+import { IconArrowRight, IconBucket, IconClock, IconParty, IconPin, IconPlus, IconTruck } from "./icons";
+import { DELIVERY_AREA, FULL_ADDRESS, HOURS_TEXT, SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "ร้านโก๋น้ำแข็ง - ร้านน้ำแข็งคุณภาพสูง ส่งถึงที่ในปทุมธานี",
+  title: {
+    absolute: "ร้านน้ำแข็งใกล้ฉัน บางคูวัด ปทุมธานี ส่งถึงที่ เปิดทุกวัน 05:00–20:00 | ร้านโก๋น้ำแข็ง",
+  },
   description:
-    "ร้านโก๋น้ำแข็ง บริการน้ำแข็งหลอดเล็ก หลอดใหญ่ ซอง ป่น และเช่าถังน้ำแข็ง ส่งถึงที่ในปทุมธานี ด้วยคุณภาพสูง บริการรวดเร็วทันใจ เปิดทุกวัน 05:00–20:00",
+    "ร้านโก๋น้ำแข็ง ร้านน้ำแข็งใกล้ฉันที่ตำบลบางคูวัด ปทุมธานี น้ำแข็งหลอดเล็ก หลอดใหญ่ ซอง ป่น ส่งถึงที่ในบางคูวัด พร้อมเช่าถังน้ำแข็ง เปิดทุกวัน 05:00–20:00 โทร 089-444-8455",
   keywords: [
+    "ร้านน้ำแข็งใกล้ฉัน",
     "ร้านน้ำแข็ง ปทุมธานี",
-    "ส่งน้ำแข็งถึงที่",
+    "โรงน้ำแข็งใกล้ฉัน",
+    "ส่งน้ำแข็งถึงที่ บางคูวัด",
     "น้ำแข็งหลอดเล็ก ปทุมธานี",
-    "น้ำแข็งส่งด่วน",
     "เช่าถังน้ำแข็ง",
     "โรงน้ำแข็ง บางคูวัด",
-    "สั่งน้ำแข็ง โทร",
+    "สั่งน้ำแข็งกระสอบ",
   ],
-  alternates: {
-    canonical: "https://www.tpices.com/",
-  },
+  alternates: { canonical: "https://www.tpices.com/" },
 };
 
-const whyUs = [
-  {
-    icon: "🧊",
-    title: "น้ำแข็งสะอาด ได้มาตรฐาน",
-    desc: "ผลิตจากน้ำบริสุทธิ์ กระบวนการผลิตสะอาด ปลอดภัยสำหรับการบริโภค",
-  },
-  {
-    icon: "🚚",
-    title: "ส่งเร็ว ตรงเวลา",
-    desc: "บริการจัดส่งน้ำแข็งถึงหน้าบ้านหรือร้านของท่าน ในพื้นที่ปทุมธานี",
-  },
-  {
-    icon: "📅",
-    title: "เปิดทุกวัน ไม่หยุด",
-    desc: "เปิดให้บริการทุกวัน ตั้งแต่ 05:00–20:00 น. พร้อมรับออร์เดอร์ตลอด",
-  },
-  {
-    icon: "💰",
-    title: "ราคายุติธรรม คุ้มค่า",
-    desc: "ราคาน้ำแข็งที่เหมาะสม เหมาะสำหรับทั้งลูกค้าทั่วไปและธุรกิจ",
-  },
+const products = [
+  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056312/2024-12-28_u7vtkb.jpg", name: "น้ำแข็งหลอดเล็ก", use: "ใส่แก้วเครื่องดื่ม", href: "/product#small-tube-ice" },
+  { src: "https://img2.pic.in.th/pic/7hagRM4.webp", name: "น้ำแข็งหลอดใหญ่", use: "ละลายช้า คงความเย็นนาน", href: "/product#large-tube-ice" },
+  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056490/pon_n4emwj.jpg", name: "น้ำแข็งป่น", use: "เย็นเร็ว แช่อาหารสด", href: "/product#crushed-ice" },
+  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056654/songice_w1dc5w.jpg", name: "น้ำแข็งซอง", use: "สะดวกขนส่ง งานปาร์ตี้", href: "/product#bag-ice" },
+  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056750/dophin_i75auw.jpg", name: "น้ำแข็งแพ็ค", use: "พร้อมใช้ ร้านอาหาร บาร์", href: "/product#pack-ice" },
+];
+
+const services = [
+  { Icon: IconTruck, name: "ส่งน้ำแข็งถึงที่", desc: "ร้านค้า ร้านอาหาร คาเฟ่ ตลาด ในตำบลบางคูวัด", href: "/ice-delivery-bang-khu-wat" },
+  { Icon: IconBucket, name: "เช่าถังน้ำแข็ง", desc: "เช่าพร้อมซื้อน้ำแข็งจากร้าน สำหรับงานเลี้ยงและธุรกิจ", href: "/ice-bucket-rental" },
+  { Icon: IconParty, name: "น้ำแข็งงานอีเวนต์", desc: "งานแต่ง งานบุญ งานเลี้ยง ปริมาณมาก", href: "/ice-for-events" },
 ];
 
 const steps = [
-  { num: "1", label: "โทรหาเรา", desc: "โทร 089-444-8455 หรือกดปุ่มสั่งสินค้า" },
-  { num: "2", label: "แจ้งประเภทและปริมาณและลักษณะงาน", desc: "บอกชนิดน้ำแข็งและจำนวนที่ต้องการและแจ้งว่าเป็นงาน event หรือ ร้านค้า" },
-  { num: "3", label: "รับน้ำแข็งถึงที่", desc: "เราจัดส่งถึงหน้าบ้านหรือร้านของท่าน" },
-];
-
-const serviceAreas = [
-  "อ.เมืองปทุมธานี",
-  "ต.บางคูวัด"
+  { t: "โทรหาร้าน", d: `โทร ${SITE.phone} หรือแชท LINE / Facebook` },
+  { t: "แจ้งชนิดและจำนวน", d: "บอกชนิดน้ำแข็ง จำนวน และลักษณะงาน" },
+  { t: "รับน้ำแข็งถึงที่", d: "ส่งถึงหน้าบ้านหรือหน้าร้านในบางคูวัด" },
 ];
 
 const faqs = [
-  {
-    q: "ส่งน้ำแข็งถึงที่ได้ไหม?",
-    a: "ได้เลยครับ เรามีบริการจัดส่งน้ำแข็งถึงที่ในพื้นที่ปทุมธานี โทรสั่งได้เลยที่ 089-444-8455",
-  },
-  {
-    q: "มีน้ำแข็งประเภทไหนบ้าง?",
-    a: "มีครบทุกประเภท: น้ำแข็งหลอดเล็ก, หลอดใหญ่, น้ำแข็งซอง, น้ำแข็งป่น และน้ำแข็งแพ็ค",
-  },
-  {
-    q: "สามารถเช่าถังน้ำแข็งได้ไหม?",
-    a: "ได้ครับ เรามีบริการเช่าถังน้ำแข็ง โดยต้องซื้อน้ำแข็งจากทางร้านด้วย เหมาะสำหรับงานอีเวนต์และธุรกิจ",
-  },
-  {
-    q: "น้ำแข็งสะอาดพอกินได้เลยไหม?",
-    a: "น้ำแข็งหลอดเล็กของเราผ่านกระบวนการผลิตที่สะอาดและได้มาตรฐาน เหมาะสำหรับการบริโภคในเครื่องดื่ม",
-  },
-  {
-    q: "สั่งขั้นต่ำเท่าไหร่?",
-    a: "ติดต่อสอบถามโดยตรงได้เลยที่ 089-444-8455 ทีมงานพร้อมให้ข้อมูลทุกวัน",
-  },
+  { q: "ร้านน้ำแข็งใกล้ฉัน ปทุมธานี อยู่ที่ไหน เปิดกี่โมง?", a: `ร้านโก๋น้ำแข็งอยู่ที่ ${FULL_ADDRESS} เปิดทุกวัน ${HOURS_TEXT}` },
+  { q: "ส่งน้ำแข็งถึงที่ได้ไหม?", a: `ส่งถึงที่ได้เฉพาะในตำบลบางคูวัด โทรสั่งที่ ${SITE.phone} หากอยู่นอกพื้นที่ โทรสอบถามก่อน` },
+  { q: "มีน้ำแข็งประเภทไหนบ้าง?", a: "น้ำแข็งหลอดเล็ก หลอดใหญ่ น้ำแข็งซอง น้ำแข็งป่น และน้ำแข็งแพ็ค" },
+  { q: "เช่าถังน้ำแข็งได้ไหม?", a: "ได้ โดยต้องซื้อน้ำแข็งจากทางร้านด้วย เหมาะสำหรับงานอีเวนต์และธุรกิจ" },
+  { q: "น้ำแข็งสะอาดพอกินได้เลยไหม?", a: "น้ำแข็งหลอดเล็กของเราผลิตจากน้ำสะอาด เหมาะสำหรับใส่เครื่องดื่ม" },
+  { q: "สั่งขั้นต่ำเท่าไหร่?", a: `โทรสอบถามเงื่อนไขการสั่งได้ที่ ${SITE.phone} ทุกวัน` },
 ];
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+export const revalidate = 3600;
+
 export default async function Home() {
+  const articles = (await getBlogs()).slice(0, 3);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Nav />
-      <div className="flex flex-col items-center">
-
-        {/* HERO SECTION */}
-        <div className="flex flex-col lg:flex-row w-full justify-center items-center mt-5 bg-[#EEEBD8] max-w-[90%] p-10 rounded-[33px]">
-          <div className="flex flex-col items-center mb-10 lg:mb-0 lg:mr-10 justify-between">
-            <div className="mb-10">
-              <h1
-                className="text-[30px] 2xl:text-[48px] text-center text-white font-black mb-4"
-                style={{
-                  textShadow:
-                    "3px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000",
-                }}
+      <main id="main" className="pb-24 sm:pb-0">
+        {/* HERO */}
+        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 md:grid-cols-[1.2fr_1fr] md:pt-16">
+          <div>
+            <OpenNow />
+            <h1 className="mt-7 text-4xl font-bold leading-[1.15] tracking-tight md:text-6xl">
+              ร้านน้ำแข็งใกล้ฉัน
+              <br />
+              <span className="text-brand">บางคูวัด ปทุมธานี</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-ink-soft">
+              น้ำแข็งหลอด ซอง ป่น สะอาด ส่งถึงที่ในตำบลบางคูวัด และมีถังน้ำแข็งให้เช่าสำหรับงานเลี้ยง
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <CallButton size="lg">โทรสั่ง {SITE.phone}</CallButton>
+              <Link
+                href="#order"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-line px-8 py-3.5 text-lg font-semibold text-ink hover:border-brand hover:text-brand"
               >
-                CLEAN AND FAST DELIVERY
-              </h1>
-              <p className="text-center text-lg mb-4">
-                น้ำแข็งคุณภาพสะอาด ส่งไว ในปทุมธานี ที่คุณไว้วางใจ
-              </p>
-              <div className="flex flex-wrap justify-center gap-3 text-sm font-medium">
-                <span className="bg-[#38878E] text-white px-4 py-1.5 rounded-full">✓ เปิดทุกวัน 05:00–20:00</span>
-                <span className="bg-[#38878E] text-white px-4 py-1.5 rounded-full">✓ ส่งถึงที่</span>
-                <span className="bg-[#38878E] text-white px-4 py-1.5 rounded-full">✓ สะอาด ได้มาตรฐาน</span>
+                เลือกชนิดน้ำแข็ง
+              </Link>
+            </div>
+            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6 text-sm">
+              <div>
+                <dt className="text-ink-soft">เวลาเปิด</dt>
+                <dd className="mt-1 font-semibold">{HOURS_TEXT}</dd>
               </div>
-            </div>
-            <div className="flex flex-col sm:flex-col lg:flex-row justify-center gap-8 items-center lg:items-start">
-              <TelButton />
-              <p className="mt-4 lg:mt-0 lg:ml-10 w-full lg:w-[30%] text-center text-lg">
-                เราคือร้านน้ำแข็งที่ใกล้ที่สุดในปทุมธานี ส่งน้ำแข็งถึงที่
-                และบริการเช่าถังน้ำแข็งราคาไม่แพง
-              </p>
+              <div>
+                <dt className="text-ink-soft">ส่งถึงที่</dt>
+                <dd className="mt-1 font-semibold">ต.บางคูวัด</dd>
+              </div>
+              <div>
+                <dt className="text-ink-soft">วันหยุด</dt>
+                <dd className="mt-1 font-semibold">ไม่มี</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="mx-auto w-full max-w-sm">
+            <div className="flex aspect-square items-center justify-center rounded-[2rem] bg-frost">
+              <Image
+                src={SITE.logo}
+                alt="โลโก้ร้านโก๋น้ำแข็ง"
+                width={320}
+                height={320}
+                priority
+                fetchPriority="high"
+                quality={60}
+                sizes="(max-width: 768px) 70vw, 320px"
+                className="h-auto w-3/4 rounded-2xl"
+              />
             </div>
           </div>
-          <div className="flex justify-center">
-            <Image
-              src="/android-chrome-512x512.png"
-              alt="ร้านโก๋น้ำแข็ง — บริการส่งน้ำแข็งปทุมธานี"
-              className="max-w-full h-auto rounded-lg"
-              width={375}
-              height={225}
-              quality={60}
-              priority
-              fetchPriority="high"
-              sizes="(max-width: 768px) 100vw, 500px"
-            />
-          </div>
+        </section>
+
+        {/* ORDER */}
+        <div className="mx-auto max-w-3xl px-4">
+          <OrderHelper />
         </div>
 
-        {/* ทำไมต้องเลือกเรา */}
-        <section className="mt-16 w-[90%] max-w-5xl" aria-labelledby="why-us-heading">
-          <h2 id="why-us-heading" className="text-3xl font-bold text-center mb-10">
-            ทำไมต้องเลือก ร้านโก๋น้ำแข็ง?
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {whyUs.map((item) => (
-              <div
-                key={item.title}
-                className="bg-[#EEEBD8] rounded-2xl p-6 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow"
-              >
-                <span className="text-5xl mb-4">{item.icon}</span>
-                <h3 className="text-lg font-bold mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm">{item.desc}</p>
-              </div>
+        {/* PRODUCTS */}
+        <section className="mx-auto mt-20 max-w-6xl px-4" aria-labelledby="products-h">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 id="products-h" className="text-2xl font-bold md:text-3xl">สินค้าน้ำแข็ง</h2>
+            <Link href="/product" className="inline-flex items-center gap-1.5 font-semibold text-brand hover:underline">
+              ดูทั้งหมด <IconArrowRight size={18} />
+            </Link>
+          </div>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+            {products.map((p) => (
+              <li key={p.name}>
+                <Link href={p.href} className="group block h-full overflow-hidden rounded-xl2 border border-line bg-white">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-frost">
+                    <Image
+                      src={p.src}
+                      alt={p.name}
+                      fill
+                      quality={60}
+                      sizes="(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 19vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-3 sm:p-4">
+                    <h3 className="font-semibold">{p.name}</h3>
+                    <p className="mt-0.5 text-sm text-ink-soft">{p.use}</p>
+                  </div>
+                </Link>
+              </li>
             ))}
+          </ul>
+        </section>
+
+        {/* SERVICES */}
+        <section className="mx-auto mt-20 max-w-6xl px-4" aria-labelledby="services-h">
+          <h2 id="services-h" className="mb-6 text-2xl font-bold md:text-3xl">บริการ</h2>
+          <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
+            {services.map(({ Icon, name, desc, href }) => (
+              <li key={name}>
+                <Link href={href} className="flex h-full gap-4 rounded-xl2 border border-line bg-white p-5 hover:border-brand">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand">
+                    <Icon size={24} />
+                  </span>
+                  <span>
+                    <span className="block font-semibold">{name}</span>
+                    <span className="mt-1 block text-sm text-ink-soft">{desc}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <Reviews />
+
+        {/* HOW */}
+        <section className="mx-auto mt-20 max-w-6xl px-4" aria-labelledby="how-h">
+          <h2 id="how-h" className="mb-6 text-2xl font-bold md:text-3xl">สั่งง่ายใน 3 ขั้นตอน</h2>
+          <ol className="grid gap-3 md:grid-cols-3 md:gap-4">
+            {steps.map((s, i) => (
+              <li key={s.t} className="flex gap-4 rounded-xl2 bg-frost p-5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand font-bold text-white">{i + 1}</span>
+                <span>
+                  <span className="block font-semibold">{s.t}</span>
+                  <span className="mt-0.5 block text-sm text-ink-soft">{s.d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* AREA + HOURS + MAP */}
+        <section className="mx-auto mt-20 grid max-w-6xl gap-4 px-4 md:grid-cols-2" aria-labelledby="area-h">
+          <div className="rounded-xl2 border border-line p-6">
+            <h2 id="area-h" className="text-2xl font-bold">พื้นที่ส่งและเวลาเปิด</h2>
+            <ul className="mt-5 space-y-4">
+              <li className="flex gap-3">
+                <IconTruck size={22} className="mt-0.5 shrink-0 text-brand" />
+                <span>
+                  <strong>ส่งถึงที่เฉพาะ {DELIVERY_AREA}</strong>
+                  <span className="mt-0.5 block text-sm text-ink-soft">อยู่นอกพื้นที่ โทรสอบถามก่อนสั่ง</span>
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <IconClock size={22} className="mt-0.5 shrink-0 text-brand" />
+                <span>
+                  <strong>เปิดทุกวัน {HOURS_TEXT}</strong>
+                  <span className="mt-0.5 block text-sm text-ink-soft">จันทร์–อาทิตย์ ไม่มีวันหยุด</span>
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <IconPin size={22} className="mt-0.5 shrink-0 text-brand" />
+                <span>
+                  <strong>ที่ตั้งร้าน</strong>
+                  <span className="mt-0.5 block text-sm text-ink-soft">{FULL_ADDRESS}</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div className="h-72 overflow-hidden rounded-xl2 border border-line md:h-auto md:min-h-72">
+            <MapEmbed />
           </div>
         </section>
 
-        {/* ขั้นตอนสั่ง */}
-        <section className="mt-16 w-[90%] max-w-4xl" aria-labelledby="how-to-order-heading">
-          <h2 id="how-to-order-heading" className="text-3xl font-bold text-center mb-10">
-            สั่งน้ำแข็ง ง่ายแค่ 3 ขั้นตอน
-          </h2>
-          <div className="flex flex-col md:flex-row gap-6 justify-center items-stretch">
-            {steps.map((step, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center text-center bg-white border-2 border-[#38878E] rounded-2xl p-8 shadow-sm relative">
-                <div className="w-14 h-14 rounded-full bg-[#38878E] text-white flex items-center justify-center text-2xl font-black mb-4">
-                  {step.num}
-                </div>
-                <h3 className="text-xl font-bold mb-2">{step.label}</h3>
-                <p className="text-gray-600">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <a
-              href="tel:+66894448455"
-              id="order-now-cta"
-              className="inline-block bg-[#38878E] text-white text-xl px-10 py-4 rounded-full font-bold hover:bg-[#2d6f75] transition-colors shadow-lg"
-            >
-              สั่งน้ำแข็งเลย โทร 089-444-8455
-            </a>
-          </div>
-        </section>
+        <CustomerList />
 
-        {/* สินค้าของเรา */}
-        <section className="mt-16 flex flex-col text-center justify-center w-full items-center" aria-labelledby="products-heading">
-          <h2 id="products-heading" className="text-3xl font-bold mb-2">สินค้าของเรา</h2>
-          <p className="text-gray-500 mb-8">น้ำแข็งคุณภาพสูง ครบทุกประเภท</p>
-          <div className="sm:flex-col sm:items-center lg:flex-row flex flex-wrap gap-4 justify-center items-center w-[90%] max-w-5xl">
-            {[
-              { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056312/2024-12-28_u7vtkb.jpg", alt: "น้ำแข็งหลอดเล็ก", name: "น้ำแข็งหลอดเล็ก" },
-              { src: "https://img2.pic.in.th/pic/7hagRM4.webp", alt: "น้ำแข็งหลอดใหญ่", name: "น้ำแข็งหลอดใหญ่" },
-              { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056490/pon_n4emwj.jpg", alt: "น้ำแข็งป่น", name: "น้ำแข็งป่น" },
-            ].map((p) => (
-              <div key={p.name} className="w-[80%] lg:w-[30%] p-2 bg-white shadow-lg rounded-xl flex flex-col items-center group overflow-hidden">
-                <div className="overflow-hidden w-full rounded-md">
-                  <Image
-                    src={p.src}
-                    alt={p.alt}
-                    className="h-64 w-full object-cover rounded-md group-hover:scale-105 transition-transform duration-300"
-                    width={400}
-                    height={256}
-                    quality={65}
-                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 80vw, 30vw"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="mt-3 text-lg font-semibold">{p.name}</p>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-[90%] max-w-4xl mt-4">
-            {[
-              { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056654/songice_w1dc5w.jpg", alt: "น้ำแข็งซอง", name: "น้ำแข็งซอง" },
-              { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056750/dophin_i75auw.jpg", alt: "น้ำแข็งหลอดแบบแพ็ค", name: "น้ำแข็งหลอดแบบแพ็ค" },
-            ].map((p) => (
-              <div key={p.name} className="w-[80%] sm:w-[45%] lg:w-[30%] p-2 bg-white shadow-lg rounded-xl flex flex-col items-center group overflow-hidden">
-                <div className="overflow-hidden w-full rounded-md">
-                  <Image
-                    src={p.src}
-                    alt={p.alt}
-                    className="h-64 w-full object-cover rounded-md group-hover:scale-105 transition-transform duration-300"
-                    width={400}
-                    height={256}
-                    quality={65}
-                    sizes="(max-width: 640px) 80vw, (max-width: 768px) 45vw, 30vw"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="mt-3 text-lg font-semibold">{p.name}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8">
-            <a
-              href="/product"
-              className="inline-block border-2 border-[#38878E] text-[#38878E] px-8 py-3 rounded-full font-semibold hover:bg-[#38878E] hover:text-white transition-colors"
-            >
-              ดูสินค้าทั้งหมด →
-            </a>
-          </div>
-        </section>
+        {articles.length > 0 && (
+          <section className="mx-auto mt-20 max-w-6xl px-4" aria-labelledby="articles-h">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <h2 id="articles-h" className="text-2xl font-bold md:text-3xl">ความรู้เรื่องน้ำแข็ง</h2>
+              <Link href="/blogs" className="inline-flex items-center gap-1.5 font-semibold text-brand hover:underline">
+                บทความทั้งหมด <IconArrowRight size={18} />
+              </Link>
+            </div>
+            <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
+              {articles.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/blog/${encodeURIComponent(a.slug)}`} className="block h-full rounded-xl2 border border-line bg-white p-5 hover:border-brand">
+                    <h3 className="font-semibold">{a.title}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm text-ink-soft">{a.metaDescription}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-        {/* บริการของเรา */}
-        <section className="mt-16 w-[90%] max-w-5xl text-center" aria-labelledby="services-heading">
-          <h2 id="services-heading" className="text-3xl font-bold mb-2">บริการของเรา</h2>
-          <p className="text-gray-500 mb-8">ครอบคลุมทุกความต้องการ</p>
-          <div className="flex flex-col items-center 2xl:flex flex-wrap gap-4 2xl:justify-center 2xl:flex-row">
-            {[
-              { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775057234/rice_fq7ftw.jpg", alt: "ส่งน้ำแข็งในปทุมธานี", name: "ส่งน้ำแข็งในปทุมธานี\nร้านค้า / ร้านอาหาร / คาเฟ่ / ตลาด" },
-              { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775057088/box_esmi9h.jpg", alt: "บริการให้เช่าถังน้ำแข็ง", name: "บริการให้เช่าถังน้ำแข็ง\nพร้อมน้ำแข็ง" },
-              { src: "https://img2.pic.in.th/pic/9sBoSdh.webp", alt: "ส่งน้ำแข็งในงาน Event", name: "ส่งน้ำแข็งในงาน Event\nต่างๆ" },
-            ].map((s) => (
-              <div key={s.alt} className="2xl:w-[32%] w-full p-2 bg-white shadow-lg rounded-xl flex flex-col items-center group overflow-hidden">
-                <div className="overflow-hidden w-full rounded-md">
-                  <Image
-                    src={s.src}
-                    alt={s.alt}
-                    className="h-64 w-full object-cover rounded-md group-hover:scale-105 transition-transform duration-300"
-                    width={400}
-                    height={256}
-                    quality={65}
-                    sizes="(max-width: 1024px) 100vw, 32vw"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="mt-3 text-lg font-medium whitespace-pre-line">{s.name}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8">
-            <a
-              href="/services"
-              className="inline-block border-2 border-[#38878E] text-[#38878E] px-8 py-3 rounded-full font-semibold hover:bg-[#38878E] hover:text-white transition-colors"
-            >
-              ดูบริการทั้งหมด →
-            </a>
-          </div>
-        </section>
-
-        {/* พื้นที่ให้บริการ */}
-        <section className="mt-16 w-[90%] max-w-3xl bg-[#EEEBD8] rounded-2xl p-8 text-center" aria-labelledby="area-heading">
-          <h2 id="area-heading" className="text-2xl font-bold mb-4">พื้นที่ให้บริการ</h2>
-          <p className="text-gray-600 mb-6">เราให้บริการจัดส่งน้ำแข็งครอบคลุมทั่ว <strong>จังหวัดปทุมธานี</strong></p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {serviceAreas.map((area) => (
-              <span key={area} className="bg-white border border-[#38878E] text-[#38878E] px-4 py-2 rounded-full text-sm font-medium">
-                {area}
-              </span>
-            ))}
-          </div>
-          <p className="mt-6 text-gray-500 text-sm">ไม่แน่ใจว่าอยู่ในพื้นที่ให้บริการไหม? โทรถามได้เลย!</p>
-        </section>
-
-        {/* ลูกค้าที่ไว้ใจ */}
-        <div className="mt-16 w-[90%] flex flex-col items-center p-6">
-          <h2 className="text-3xl font-bold mb-6 text-center">
-            ลูกค้าที่ไว้ใจ ร้านโก๋น้ำแข็ง
-          </h2>
-          <Suspense fallback={<p>LOADING IMAGE...</p>}>
-            <CustomerList />
-          </Suspense>
-        </div>
-
-        {/* FAQ Section */}
-        <section className="mt-16 w-[90%] max-w-3xl" aria-labelledby="faq-heading">
-          <h2 id="faq-heading" className="text-3xl font-bold text-center mb-10">คำถามที่พบบ่อย</h2>
-          <div className="flex flex-col gap-4">
-            {faqs.map((faq, i) => (
-              <details
-                key={i}
-                className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm group"
-              >
-                <summary className="font-semibold text-lg cursor-pointer list-none flex justify-between items-center gap-2">
-                  <span>{faq.q}</span>
-                  <span className="text-[#38878E] text-xl group-open:rotate-45 transition-transform">＋</span>
+        {/* FAQ */}
+        <section className="mx-auto mt-20 max-w-3xl px-4" aria-labelledby="faq-h">
+          <h2 id="faq-h" className="mb-6 text-2xl font-bold md:text-3xl">คำถามที่พบบ่อย</h2>
+          <div className="divide-y divide-line rounded-xl2 border border-line">
+            {faqs.map((f) => (
+              <details key={f.q} className="group px-5 py-4">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                  {f.q}
+                  <IconPlus size={20} className="shrink-0 text-brand transition-transform group-open:rotate-45" />
                 </summary>
-                <p className="mt-3 text-gray-600 leading-relaxed">{faq.a}</p>
+                <p className="pb-2 pt-2 text-ink-soft">{f.a}</p>
               </details>
             ))}
           </div>
         </section>
 
-        {/* เวลาเปิดให้บริการ */}
-        <div className="mt-16 mb-10 flex flex-col items-center bg-[#EEEBD8] p-6 rounded-lg shadow-lg w-[90%] max-w-[600px]">
-          <p className="text-xl font-semibold text-gray-800 mb-4">เวลาเปิดให้บริการ</p>
-          <ul className="text-gray-700 space-y-2 w-full">
-            {[
-              "วันศุกร์",
-              "วันเสาร์",
-              "วันอาทิตย์",
-              "วันจันทร์",
-              "วันอังคาร",
-              "วันพุธ",
-              "วันพฤหัสบดี",
-            ].map((day) => (
-              <li key={day} className="flex justify-between w-full">
-                <span>{day}</span>
-                <span className="font-medium text-[#38878E]">5:00–20:00</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* แผนที่ */}
-        <div className="flex justify-center w-full mb-10 mt-6">
-          <MapEmbed />
-        </div>
-
-        {/* Footer */}
-        <div className="flex justify-center w-full p-10">
-          <Footer />
-        </div>
-      </div>
+        {/* FINAL CTA */}
+        <section className="mx-auto mt-20 max-w-6xl px-4">
+          <div className="rounded-[2rem] bg-brand-dark px-6 py-12 text-center text-white">
+            <h2 className="text-2xl font-bold md:text-3xl">พร้อมสั่งน้ำแข็งแล้วใช่ไหม</h2>
+            <p className="mx-auto mt-2 max-w-md text-white/80">โทร แชท LINE หรือ Facebook ได้ทุกวัน {HOURS_TEXT}</p>
+            <a
+              href={`tel:${SITE.phoneIntl}`}
+              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-8 py-3.5 text-lg font-semibold text-brand-dark hover:bg-frost"
+            >
+              โทร {SITE.phone}
+            </a>
+            <div className="mt-4 flex flex-wrap justify-center gap-3 text-sm">
+              <a href={SITE.lineUrl} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center rounded-full border border-white/40 px-5 hover:bg-white/10">แชท LINE</a>
+              <a href={SITE.facebookUrl} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center rounded-full border border-white/40 px-5 hover:bg-white/10">Facebook</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <StickyCallBar />
     </>
   );
 }

@@ -7,60 +7,36 @@ interface Customer {
   alt_description: string;
 }
 
+// Renders nothing until customers load, so the page never shows an empty or "Loading" block.
 export default function CustomerList() {
   const [customers, setCustomers] = useState<Customer[]>([]);
 
-  async function getCustomers() {
-    try {
-      const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_URL}/product`
-      );
-      if (response.data?.customer) {
-        setCustomers(response.data.customer);
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  }
-
   useEffect(() => {
-    getCustomers();
+    axios
+      .get(`${process.env.NEXT_PUBLIC_API_URL}/product`)
+      .then((res) => res.data?.customer && setCustomers(res.data.customer))
+      .catch((err) => console.error(err));
   }, []);
 
-  const duplicateImage = [...customers, ...customers]; // พอ 2 รอบพอ (smooth แล้ว)
+  if (customers.length === 0) return null;
+
+  const loop = [...customers, ...customers];
 
   return (
-    <div className="w-full overflow-hidden">
-      {customers.length > 0 ? (
-        <div className="relative">
-          {/* fade ซ้าย-ขวา (Apple style) */}
-          <div className="pointer-events-none absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-white to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-white to-transparent z-10" />
-
-          {/* track */}
-          <div className="flex gap-4 animate-scroll">
-            {duplicateImage.map((item, index) => (
-              <div
-                key={`${item.alt_description}-${index}`}
-                className="w-[260px] h-[180px] flex-shrink-0"
-              >
-                <div className="w-full h-full rounded-2xl overflow-hidden bg-white shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                  <img
-                    src={item.url}
-                    alt={item.alt_description}
-                    className="object-cover w-full h-full"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
+    <section className="mx-auto mt-20 w-full max-w-6xl px-4" aria-labelledby="customers-h">
+      <h2 id="customers-h" className="mb-6 text-2xl font-bold">ลูกค้าที่ไว้ใจร้านโก๋น้ำแข็ง</h2>
+      <div className="relative overflow-hidden">
+        <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-16 bg-gradient-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-16 bg-gradient-to-l from-white to-transparent" />
+        <div className="animate-scroll flex w-max gap-4">
+          {loop.map((item, i) => (
+            <div key={`${item.alt_description}-${i}`} className="h-[150px] w-[220px] shrink-0 overflow-hidden rounded-xl border border-line bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.url} alt={item.alt_description} className="h-full w-full object-cover" loading="lazy" width={220} height={150} />
+            </div>
+          ))}
         </div>
-      ) : (
-        <div className="flex items-center justify-center h-40">
-          <div className="animate-pulse text-gray-400">Loading...</div>
-        </div>
-      )}
-    </div>
+      </div>
+    </section>
   );
 }

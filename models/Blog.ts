@@ -36,6 +36,12 @@ const blogSchema = new mongoose.Schema({
   publishedAt: {
     type: Date,
   },
+  // Optional FAQ pairs; rendered on the article page and emitted as FAQPage JSON-LD.
+  faqs: [{
+    _id: false,
+    q: { type: String, trim: true },
+    a: { type: String, trim: true },
+  }],
 }, {
   timestamps: true,
 });

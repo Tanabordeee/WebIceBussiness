@@ -1,116 +1,89 @@
 "use client";
-import Swal from "sweetalert2";
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { IconClose, IconMenu, IconPhone } from "./icons";
+import { SITE } from "@/lib/site";
+
+const links = [
+  { href: "/product", label: "สินค้า" },
+  { href: "/services", label: "บริการ" },
+  { href: "/ice-bucket-rental", label: "เช่าถังน้ำแข็ง" },
+  { href: "/blogs", label: "บทความ" },
+];
 
 export default function Nav() {
-  const [showLinks, setShowLinks] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const handleCall = () => {
-    Swal.fire({
-      title: "Calling...",
-      text: "กำลังโทรไปยังหมายเลขที่กำหนด!",
-      icon: "info",
-      confirmButtonText: "OK",
-      backdrop: true,
-      allowOutsideClick: false,
-    });
-
-    setTimeout(() => {
-      window.location.href = "tel:+66894448455";
-    }, 1000);
-  };
-
-  const toggleLinks = () => {
-    setShowLinks(!showLinks);
-  };
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <div className="flex justify-center p-4">
-      <div className="flex justify-between items-center w-full max-w-8xl">
-        <div className="flex items-center gap-5">
-          <Link
-            href="/"
-            className="text-3xl sm:text-4xl lg:text-5xl cursor-pointer"
-          >
-            ร้านโก๋น้ำแข็ง
-          </Link>
-          <div className="hidden sm:flex gap-5 p-3">
-            <Link
-              href="/product"
-              className="text-xl cursor-pointer hover:underline"
-            >
-              สินค้าของเรา
-            </Link>
-            <Link
-              href="/services"
-              className="text-xl cursor-pointer hover:underline"
-            >
-              บริการของเรา
-            </Link>
-            <Link
-              href="/blogs"
-              className="text-xl cursor-pointer hover:underline"
-            >
-              Blogs
-            </Link>
-          </div>
-        </div>
-        <div className="flex items-center p-3">
-          <button
-            onClick={handleCall}
-            className="text-xl border-2 pt-4 pb-4 px-8 border-slate-500 rounded-[28px] "
-            style={{ boxShadow: "6px 4px 1.3px #38878E" }}
-          >
-            สั่งสินค้า
-          </button>
-        </div>
-        <div className="sm:hidden flex items-center">
-          <button
-            className="text-3xl"
-            onClick={toggleLinks}
-          >
-            &#9776;
-          </button>
-        </div>
-      </div>
+    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+      <nav aria-label="เมนูหลัก" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+        <Link href="/" className="flex items-center gap-2.5 font-bold text-ink">
+          <Image src={SITE.logo} alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />
+          <span className="text-lg sm:text-xl">{SITE.name}</span>
+        </Link>
 
-      {showLinks && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black bg-opacity-50 z-50">
-          <div className="flex flex-col items-center bg-white p-14 rounded-lg shadow-lg gap-2">
-            <Link
-              href="/product"
-              className="text-xl cursor-pointer border p-3 rounded-lg hover:underline mb-2"
-            >
-              สินค้าของเรา
-            </Link>
-            <Link
-              href="/services"
-              className="text-xl cursor-pointer  border  rounded-lg p-2  hover:underline mb-2"
-            >
-              บริการของเรา
-            </Link>
-            <Link
-              href="/"
-              className="text-xl cursor-pointer  border w-full text-center rounded-lg p-2  hover:underline mb-2"
-            >
-              หน้าแรก
-            </Link>
-            <Link
-              href="/blogs"
-              className="text-xl cursor-pointer hover:underline rounded-lg p-2  border w-full text-center" 
-            >
-              Blogs
-            </Link>
+        <ul className="hidden items-center gap-7 md:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="text-ink-soft hover:text-brand">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={`tel:${SITE.phoneIntl}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 font-semibold text-white hover:bg-brand-dark"
+          >
+            <IconPhone size={18} />
+            <span className="hidden sm:inline">{SITE.phone}</span>
+            <span className="sm:hidden">โทร</span>
+          </a>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line md:hidden"
+            aria-label="เปิดเมนู"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(true)}
+          >
+            <IconMenu size={22} />
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="เมนู" className="fixed inset-0 z-50 bg-ink/40" onClick={() => setOpen(false)}>
+          <div className="ml-auto flex h-full w-[82%] max-w-xs flex-col bg-white p-5" onClick={(e) => e.stopPropagation()}>
             <button
-              className="mt-4 p-2 text-white w-full rounded-lg bg-red-500"
-              onClick={toggleLinks}
+              type="button"
+              className="mb-2 inline-flex h-11 w-11 items-center justify-center self-end rounded-full border border-line"
+              aria-label="ปิดเมนู"
+              onClick={() => setOpen(false)}
             >
-              ปิด
+              <IconClose size={22} />
             </button>
+            {[{ href: "/", label: "หน้าแรก" }, ...links].map((l) => (
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3.5 text-lg hover:bg-frost">
+                {l.label}
+              </Link>
+            ))}
           </div>
         </div>
       )}
-    </div>
+    </header>
   );
 }

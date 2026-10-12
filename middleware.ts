@@ -7,7 +7,8 @@ export async function middleware(req: any) {
     const method = req.method;
     let token = req.cookies.get("token");
 
-    if ((pathname === "/api/product" && ["GET", "POST", "PUT", "DELETE"].includes(method))) {
+    // Public read for the homepage customer carousel; writes require a valid token below.
+    if (pathname === "/api/product" && method === "GET") {
       return NextResponse.next();
     }
     if (pathname === "/api/blog" && method === "GET") {
@@ -16,6 +17,7 @@ export async function middleware(req: any) {
 
     if (
       (pathname === "/api/blog" && ["POST", "PUT", "DELETE"].includes(method)) ||
+      (pathname === "/api/product" && ["POST", "PUT", "DELETE"].includes(method)) ||
       (pathname === "/manage/product" && method === "GET") ||
       (pathname === "/manage/blogcreate" && method === "GET") ||
       (pathname === "/manage/blogs" && method === "GET") ||

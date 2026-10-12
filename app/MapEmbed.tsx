@@ -1,11 +1,8 @@
-"use client"; // ระบุว่าเป็น Client Component
+"use client";
 
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
-// โหลด MapEmbedContent แบบ dynamic
-const MapEmbedContent = dynamic(() => import('./MapEmbedContent'), {
-  ssr: false, // ปิด SSR ได้ใน Client Component
-});
+const MapEmbedContent = dynamic(() => import("./MapEmbedContent"), { ssr: false });
 
 export default function MapEmbed() {
   return <MapEmbedContent />;

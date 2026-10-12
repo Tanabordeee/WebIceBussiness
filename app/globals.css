@@ -4,29 +4,30 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #10242B;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
+  background: #ffffff;
   color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-kanit), sans-serif;
-  /* ใช้ตัวแปรจาก Next.js */
-  height: 100vh;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
 }
 
-html,
-body {
-  background-color: #ffffff !important;
-  color: #000000 !important;
+/* Visible keyboard focus everywhere */
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 3px solid #1F6F78;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
 }
+
+summary::-webkit-details-marker { display: none; }
 
 /* HTML: <div class="loader"></div> */
 .loader {
@@ -119,3 +120,22 @@ body {
 .animate-scroll {
   animation: scroll 25s linear infinite;
 }
+
+/* Blog article typography (content comes from the Editor.js HTML export) */
+.prose-content h2 { font-size: 1.75rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+.prose-content h3 { font-size: 1.4rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+.prose-content p { margin: 0 0 1rem; }
+.prose-content ul { list-style: disc; padding-left: 1.5rem; margin: 0 0 1rem; }
+.prose-content ol { list-style: decimal; padding-left: 1.5rem; margin: 0 0 1rem; }
+.prose-content img { max-width: 100%; height: auto; border-radius: 0.75rem; }
+.prose-content a { color: #1F6F78; text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll, .scroll-track { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+.prose-content table { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 0.95rem; display: block; overflow-x: auto; }
+.prose-content th, .prose-content td { border: 1px solid #D8E5E8; padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; }
+.prose-content th { background: #F3F8F9; font-weight: 600; }
+.prose-content strong { font-weight: 600; }

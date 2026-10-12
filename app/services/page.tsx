@@ -1,78 +1,57 @@
+import Link from "next/link";
+import Image from "next/image";
 import Nav from "../navbar";
 import Footer from "../Footer";
-import Image from "next/image";
+import StickyCallBar from "../StickyCallBar";
+import CallButton from "../CallButton";
+import { IconArrowRight } from "../icons";
+import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "บริการส่งน้ำแข็งและเช่าถังน้ำแข็งในปทุมธานี | ร้านโก๋น้ำแข็ง",
+  title: "บริการส่งน้ำแข็ง เช่าถังน้ำแข็ง งานอีเวนต์ บางคูวัด ปทุมธานี | ร้านโก๋น้ำแข็ง",
   description:
-    "บริการส่งน้ำแข็งหลอดเล็ก หลอดใหญ่ ซอง ป่น ในปทุมธานี สำหรับร้านค้า ร้านอาหาร คาเฟ่ ตลาด และงานอีเวนต์ พร้อมเช่าถังน้ำแข็ง ติดต่อสอบถาม 089-444-8455",
-  keywords: [
-    "บริการส่งน้ำแข็ง",
-    "เช่าถังน้ำแข็ง",
-    "ส่งน้ำแข็งปทุมธานี",
-    "บริการน้ำแข็งงานอีเวนต์",
-    "เช่าถังน้ำแข็งราคาถูก",
-    "ส่งน้ำแข็งถึงที่",
-    "ร้านน้ำแข็งใกล้ฉัน",
-    "บริการน้ำแข็งงานเลี้ยง",
-    "ส่งน้ำแข็งงานแต่งงาน",
-    "น้ำแข็งพร้อมถัง",
-    "บริการน้ำแข็งร้านอาหาร",
-    "บริการน้ำแข็งคาเฟ่",
-  ],
+    "บริการส่งน้ำแข็งถึงที่ในตำบลบางคูวัด ปทุมธานี สำหรับร้านค้า ร้านอาหาร คาเฟ่ ตลาด และงานอีเวนต์ พร้อมเช่าถังน้ำแข็ง โทร 089-444-8455",
+  keywords: ["บริการส่งน้ำแข็ง", "เช่าถังน้ำแข็ง", "ส่งน้ำแข็งบางคูวัด", "บริการน้ำแข็งงานอีเวนต์", "ร้านน้ำแข็งใกล้ฉัน", "ส่งน้ำแข็งงานแต่งงาน", "น้ำแข็งพร้อมถัง"],
   openGraph: {
     title: "บริการส่งน้ำแข็งและเช่าถังน้ำแข็ง - ร้านโก๋น้ำแข็ง",
-    description:
-      "ส่งน้ำแข็งถึงที่ในปทุมธานี สำหรับทุกความต้องการ พร้อมบริการเช่าถังน้ำแข็ง",
-    images: [
-      {
-        url: "https://img5.pic.in.th/file/secure-sv1/5fa30236-81b6-4195-9638-edf65d2874cf.jpg",
-        width: 500,
-        height: 300,
-        alt: "บริการส่งน้ำแข็งในปทุมธานี",
-      },
-    ],
+    description: "ส่งน้ำแข็งถึงที่ในตำบลบางคูวัด พร้อมบริการเช่าถังน้ำแข็ง",
+    images: [{ url: "https://img5.pic.in.th/file/secure-sv1/5fa30236-81b6-4195-9638-edf65d2874cf.jpg", width: 500, height: 300, alt: "บริการส่งน้ำแข็ง บางคูวัด" }],
   },
-  alternates: {
-    canonical: "https://www.tpices.com/services",
-  },
+  alternates: { canonical: "https://www.tpices.com/services" },
 };
 
 const services = [
   {
     id: "delivery",
-    image:
-      "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775057234/rice_fq7ftw.jpg",
-    alt: "บริการส่งน้ำแข็งในปทุมธานี",
-    title: "ส่งน้ำแข็งในปทุมธานี",
-    desc: "บริการจัดส่งน้ำแข็งถึงที่สำหรับร้านค้า ร้านอาหาร คาเฟ่ และตลาดต่างๆ ครอบคลุมทั่วพื้นที่ปทุมธานี ด้วยน้ำแข็งคุณภาพสูงที่คงความเย็นได้ยาวนาน",
+    image: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775057234/rice_fq7ftw.jpg",
+    title: "ส่งน้ำแข็งถึงที่",
+    desc: "จัดส่งน้ำแข็งถึงร้านค้า ร้านอาหาร คาเฟ่ และตลาดในตำบลบางคูวัด น้ำแข็งคงความเย็นได้นาน",
     tags: ["ร้านอาหาร", "คาเฟ่", "ตลาดสด", "ร้านค้า"],
+    href: "/ice-delivery-bang-khu-wat",
   },
   {
     id: "tank-rental",
-    image:
-      "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775057088/box_esmi9h.jpg",
-    alt: "บริการให้เช่าถังน้ำแข็ง",
+    image: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775057088/box_esmi9h.jpg",
     title: "เช่าถังน้ำแข็ง",
-    desc: "บริการให้เช่าถังน้ำแข็งทั้งขนาดใหญ่และขนาดเล็ก เหมาะสำหรับงานเลี้ยง งานอีเวนต์ หรือธุรกิจที่ต้องการน้ำแข็งจำนวนมาก (ต้องซื้อน้ำแข็งจากทางร้านด้วย)",
+    desc: "ถังน้ำแข็งให้เช่าสำหรับงานเลี้ยง งานอีเวนต์ หรือธุรกิจที่ใช้น้ำแข็งจำนวนมาก (ต้องซื้อน้ำแข็งจากร้านด้วย)",
     tags: ["งานเลี้ยง", "งานอีเวนต์", "ธุรกิจ"],
+    href: "/ice-bucket-rental",
   },
   {
     id: "event",
     image: "https://img2.pic.in.th/pic/9sBoSdh.webp",
-    alt: "ส่งน้ำแข็งในงาน Event",
-    title: "ส่งน้ำแข็งงาน Event",
-    desc: "สำหรับงานแต่งงาน งานสังสรรค์ งานเลี้ยง หรือกิจกรรมต่างๆ เราจัดส่งน้ำแข็งปริมาณมากได้ทันเวลา เลือกประเภทน้ำแข็งที่เหมาะกับงานได้เลย",
+    title: "ส่งน้ำแข็งงานอีเวนต์",
+    desc: "งานแต่งงาน งานสังสรรค์ งานเลี้ยง จัดส่งน้ำแข็งปริมาณมากทันเวลา เลือกชนิดที่เหมาะกับงานได้",
     tags: ["งานแต่งงาน", "งานสังสรรค์", "กิจกรรมกลางแจ้ง"],
+    href: "/ice-for-events",
   },
   {
     id: "nearby",
-    image:
-      "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056312/2024-12-28_u7vtkb.jpg",
-    alt: "ร้านน้ำแข็งใกล้ฉัน ปทุมธานี",
-    title: "ร้านน้ำแข็งใกล้ฉัน",
-    desc: "ตั้งอยู่ในบางคูวัด ปทุมธานี พร้อมให้บริการส่งน้ำแข็งถึงที่ ไม่ว่าจะเป็นน้ำแข็งหลอดเล็ก หลอดใหญ่ ซอง หรือป่น เราพร้อมตอบสนองทุกความต้องการ",
+    image: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056312/2024-12-28_u7vtkb.jpg",
+    title: "ซื้อน้ำแข็งที่ร้าน",
+    desc: "ร้านอยู่ที่ตำบลบางคูวัด อำเภอเมืองปทุมธานี แวะซื้อได้ทุกวัน หลอดเล็ก หลอดใหญ่ ซอง และป่น",
     tags: ["บางคูวัด", "เมืองปทุมธานี"],
+    href: "/ice-factory-pathum-thani",
   },
 ];
 
@@ -80,89 +59,40 @@ export default function Services() {
   return (
     <>
       <Nav />
+      <main id="main" className="pb-24 sm:pb-0">
+        <header className="mx-auto max-w-6xl px-4 pb-8 pt-12">
+          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">บริการของเรา</h1>
+          <p className="mt-3 max-w-xl text-lg text-ink-soft">ส่งถึงที่ในตำบลบางคูวัด ตรงเวลา น้ำแข็งสะอาด</p>
+          <CallButton size="lg" className="mt-6">สอบถามบริการ {SITE.phone}</CallButton>
+        </header>
 
-      {/* Hero */}
-      <div className="text-center py-12 bg-[#EEEBD8] mx-4 rounded-2xl mt-4 mb-10">
-        <h1 className="text-4xl lg:text-5xl font-bold mb-3">บริการของเรา</h1>
-        <p className="text-gray-600 text-lg max-w-xl mx-auto px-4">
-          ครบ ตรงเวลา คุณภาพดี — ส่งถึงที่ทั่วปทุมธานี
-        </p>
-        <a
-          href="tel:+66894448455"
-          id="services-cta-top"
-          className="mt-6 inline-block bg-[#38878E] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#2d6f75] transition-colors"
-        >
-          สอบถามบริการ — 089-444-8455
-        </a>
-      </div>
-
-      {/* Services List */}
-      <div className="max-w-4xl mx-auto px-4 flex flex-col gap-6 mb-12">
-        {services.map((s) => (
-          <article
-            key={s.id}
-            id={s.id}
-            className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col lg:flex-row"
-          >
-            <div className="lg:w-64 lg:flex-shrink-0 overflow-hidden">
-              <Image
-                src={s.image}
-                alt={s.alt}
-                width={400}
-                height={300}
-                quality={65}
-                sizes="(max-width: 1024px) 100vw, 256px"
-                className="w-full h-56 lg:h-full object-cover hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-            </div>
-            <div className="p-6 flex flex-col justify-between flex-1">
-              <div>
-                <h2 className="text-xl font-bold text-[#38878E] mb-3">{s.title}</h2>
-                <p className="text-gray-600 leading-relaxed mb-4">{s.desc}</p>
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {s.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="bg-[#EEEBD8] text-gray-700 text-sm px-3 py-1 rounded-full"
-                    >
-                      {tag}
-                    </span>
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4">
+          {services.map((s) => (
+            <article id={s.id} key={s.id} className="scroll-mt-24 overflow-hidden rounded-xl2 border border-line bg-white md:grid md:grid-cols-[18rem_1fr]">
+              <div className="relative aspect-[16/10] bg-frost md:aspect-auto">
+                <Image src={s.image} alt={s.title} fill quality={60} sizes="(max-width: 768px) 92vw, 288px" className="object-cover" />
+              </div>
+              <div className="flex flex-col p-6">
+                <h2 className="text-2xl font-bold">{s.title}</h2>
+                <p className="mt-2 text-ink-soft">{s.desc}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {s.tags.map((t) => (
+                    <li key={t} className="rounded-full bg-brand-light px-3 py-1 text-sm text-brand-dark">{t}</li>
                   ))}
+                </ul>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <CallButton>สอบถามบริการนี้</CallButton>
+                  <Link href={s.href} className="inline-flex min-h-12 items-center gap-2 rounded-full px-4 font-semibold text-brand hover:underline">
+                    ดูรายละเอียด <IconArrowRight size={18} />
+                  </Link>
                 </div>
               </div>
-              <a
-                href="tel:+66894448455"
-                className="self-start text-[#38878E] font-semibold border border-[#38878E] px-5 py-2 rounded-full hover:bg-[#38878E] hover:text-white transition-colors text-sm"
-              >
-                สอบถามบริการนี้
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {/* CTA Bottom */}
-      <div className="max-w-4xl mx-auto px-4 mb-12">
-        <div className="bg-[#EEEBD8] rounded-2xl p-8 text-center">
-          <h2 className="text-2xl font-bold mb-2">ต้องการบริการที่ไม่มีในรายการ?</h2>
-          <p className="text-gray-600 mb-6">
-            ติดต่อเราโดยตรง ทีมงานพร้อมช่วยหาทางออกที่ดีที่สุดให้คุณ
-          </p>
-          <a
-            href="tel:+66894448455"
-            id="services-cta-bottom"
-            className="inline-block bg-[#38878E] text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-[#2d6f75] transition-colors shadow-md"
-          >
-            โทร 089-444-8455
-          </a>
-          <p className="text-sm text-gray-500 mt-3">เปิดทุกวัน 05:00–20:00 น.</p>
+            </article>
+          ))}
         </div>
-      </div>
-
-      <div className="flex justify-center w-full px-10 pb-10">
-        <Footer />
-      </div>
+      </main>
+      <Footer />
+      <StickyCallBar />
     </>
   );
 }
