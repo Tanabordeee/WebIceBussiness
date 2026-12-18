@@ -9,7 +9,8 @@ import { getBlogs } from "@/lib/blogs";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "บทความน้ำแข็ง ความรู้เรื่องน้ำแข็ง ร้านน้ำแข็งใกล้ฉัน | ร้านโก๋น้ำแข็ง",
+  // Root layout template appends " | ร้านโก๋น้ำแข็ง"; do not repeat the shop name here.
+  title: "บทความน้ำแข็ง ความรู้เรื่องน้ำแข็ง ร้านน้ำแข็งใกล้ฉัน",
   description:
     "รวมบทความเกี่ยวกับน้ำแข็ง การเลือกน้ำแข็งหลอดเล็ก หลอดใหญ่ น้ำแข็งป่น การเช่าถังน้ำแข็ง และเคล็ดลับสำหรับร้านค้าและงานเลี้ยง จากร้านโก๋น้ำแข็ง ปทุมธานี",
   alternates: { canonical: "https://www.tpices.com/blogs" },

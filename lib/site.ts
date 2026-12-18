@@ -32,9 +32,9 @@ export const DELIVERY_AREA = "ตำบลบางคูวัด อำเภ�
 export const DELIVERY_NOTE = "ส่งถึงที่เฉพาะในตำบลบางคูวัด";
 
 export const ICE_TYPES = [
-  { name: "น้ำแข็งหลอดเล็ก", anchor: "small-tube-ice" },
-  { name: "น้ำแข็งหลอดใหญ่", anchor: "large-tube-ice" },
-  { name: "น้ำแข็งซอง", anchor: "bag-ice" },
-  { name: "น้ำแข็งป่น", anchor: "crushed-ice" },
-  { name: "น้ำแข็งแพ็ค", anchor: "pack-ice" },
+  { name: "น้ำแข็งหลอดเล็ก", slug: "small-tube-ice" },
+  { name: "น้ำแข็งหลอดใหญ่", slug: "large-tube-ice" },
+  { name: "น้ำแข็งซอง", slug: "bagged-ice" },
+  { name: "น้ำแข็งป่น", slug: "crushed-ice" },
+  { name: "น้ำแข็งแพ็ค", slug: "packaged-ice" },
 ] as const;

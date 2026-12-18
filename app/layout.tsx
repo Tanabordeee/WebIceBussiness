@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Thai } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
+import Tracking from "./Tracking";
 
 const plex = IBM_Plex_Sans_Thai({
   subsets: ["latin", "thai"],
@@ -250,6 +251,7 @@ export default function RootLayout({
         </a>
         {children}
         <Analytics />
+        <Tracking />
       </body>
     </html>
   );

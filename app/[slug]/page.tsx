@@ -5,6 +5,7 @@ import Nav from "../navbar";
 import Footer from "../Footer";
 import StickyCallBar from "../StickyCallBar";
 import CallButton from "../CallButton";
+import IceCalculator from "../IceCalculator";
 import {
   IconArrowRight,
   IconBox,
@@ -21,6 +22,7 @@ import {
   IconTruck,
 } from "../icons";
 import { LANDINGS, getLanding, type LandingIcon } from "@/lib/landing";
+import { PRODUCTS } from "@/lib/products";
 import { DELIVERY_AREA, SITE } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -158,6 +160,12 @@ export default async function LandingPage({
           </section>
         ))}
 
+        {page.calculator && (
+          <div className="mt-12">
+            <IceCalculator />
+          </div>
+        )}
+
         <section className="mt-12">
           <h2 className="text-2xl font-bold">เหมาะสำหรับ</h2>
           <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -193,6 +201,20 @@ export default async function LandingPage({
               </details>
             ))}
           </div>
+        </section>
+
+        <section className="mt-12" aria-labelledby="types-h">
+          <h2 id="types-h" className="mb-4 text-xl font-bold">ชนิดน้ำแข็งที่สั่งได้</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {PRODUCTS.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/product/${p.slug}`} className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-line px-4 font-semibold hover:border-brand hover:text-brand">
+                  {p.name}
+                  <IconArrowRight size={18} className="shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-12">

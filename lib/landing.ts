@@ -28,6 +28,7 @@ export type Landing = {
   faqs: { q: string; a: string }[];
   cta: string;
   related: string[];
+  calculator?: boolean; // show the party ice estimator
 };
 
 export const LANDINGS: Landing[] = [
@@ -193,6 +194,7 @@ export const LANDINGS: Landing[] = [
     ],
     cta: "โทรสั่งน้ำแข็งงานอีเวนต์",
     related: ["ice-bucket-rental", "ice-delivery-bang-khu-wat", "ice-factory-pathum-thani"],
+    calculator: true,
   },
 ];
 

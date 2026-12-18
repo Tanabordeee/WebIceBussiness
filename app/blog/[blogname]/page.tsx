@@ -13,6 +13,14 @@ export const revalidate = 3600;
 
 type Params = Promise<{ blogname: string }>;
 
+// Every article links to the pages that convert readers into orders.
+const ORDER_LINKS = [
+  { href: "/product", label: "ดูสินค้าน้ำแข็งทั้งหมด" },
+  { href: "/ice-delivery-bang-khu-wat", label: "ส่งน้ำแข็งถึงที่ บางคูวัด" },
+  { href: "/ice-bucket-rental", label: "เช่าถังน้ำแข็ง" },
+  { href: "/ice-for-events", label: "น้ำแข็งงานเลี้ยง พร้อมเครื่องคำนวณปริมาณ" },
+];
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { blogname } = await params;
   const slug = decodeURIComponent(blogname);
@@ -142,6 +150,18 @@ export default async function BlogPage({ params }: { params: Params }) {
             โทร {SITE.phone}
           </a>
         </aside>
+        <nav className="mt-8" aria-labelledby="order-links-h">
+          <h2 id="order-links-h" className="mb-3 text-xl font-bold">สั่งน้ำแข็งกับร้านโก๋น้ำแข็ง</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {ORDER_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="block rounded-xl border border-line px-4 py-3 font-semibold hover:border-brand hover:text-brand">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         {related.length > 0 && (
           <section className="mt-12" aria-labelledby="more-h">
             <h2 id="more-h" className="mb-3 text-xl font-bold">บทความอื่นๆ</h2>

@@ -42,8 +42,8 @@ export default function Footer() {
           <h2 className="font-semibold">สินค้า</h2>
           <ul className="mt-4 space-y-2.5 text-ink-soft">
             {ICE_TYPES.map((t) => (
-              <li key={t.anchor}>
-                <Link href={`/product#${t.anchor}`} className="hover:text-brand">{t.name}</Link>
+              <li key={t.slug}>
+                <Link href={`/product/${t.slug}`} className="hover:text-brand">{t.name}</Link>
               </li>
             ))}
           </ul>

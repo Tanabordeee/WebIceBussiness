@@ -15,10 +15,10 @@ import { DELIVERY_AREA, FULL_ADDRESS, HOURS_TEXT, SITE } from "@/lib/site";
 
 export const metadata = {
   title: {
-    absolute: "ร้านน้ำแข็งใกล้ฉัน บางคูวัด ปทุมธานี ส่งถึงที่ เปิดทุกวัน 05:00–20:00 | ร้านโก๋น้ำแข็ง",
+    absolute: "ร้านน้ำแข็งใกล้ฉัน บางคูวัด ปทุมธานี ขายส่งและจัดส่ง | โก๋น้ำแข็ง",
   },
   description:
-    "ร้านโก๋น้ำแข็ง ร้านน้ำแข็งใกล้ฉันที่ตำบลบางคูวัด ปทุมธานี น้ำแข็งหลอดเล็ก หลอดใหญ่ ซอง ป่น ส่งถึงที่ในบางคูวัด พร้อมเช่าถังน้ำแข็ง เปิดทุกวัน 05:00–20:00 โทร 089-444-8455",
+    "จำหน่ายน้ำแข็งหลอดเล็ก หลอดใหญ่ น้ำแข็งซอง น้ำแข็งป่น ขายปลีก-ส่ง พร้อมบริการเช่าถังน้ำแข็ง จัดส่งในบางคูวัด เปิดทุกวัน โทร 089-444-8455",
   keywords: [
     "ร้านน้ำแข็งใกล้ฉัน",
     "ร้านน้ำแข็ง ปทุมธานี",
@@ -33,11 +33,11 @@ export const metadata = {
 };
 
 const products = [
-  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056312/2024-12-28_u7vtkb.jpg", name: "น้ำแข็งหลอดเล็ก", use: "ใส่แก้วเครื่องดื่ม", href: "/product#small-tube-ice" },
-  { src: "https://img2.pic.in.th/pic/7hagRM4.webp", name: "น้ำแข็งหลอดใหญ่", use: "ละลายช้า คงความเย็นนาน", href: "/product#large-tube-ice" },
-  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056490/pon_n4emwj.jpg", name: "น้ำแข็งป่น", use: "เย็นเร็ว แช่อาหารสด", href: "/product#crushed-ice" },
-  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056654/songice_w1dc5w.jpg", name: "น้ำแข็งซอง", use: "สะดวกขนส่ง งานปาร์ตี้", href: "/product#bag-ice" },
-  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056750/dophin_i75auw.jpg", name: "น้ำแข็งแพ็ค", use: "พร้อมใช้ ร้านอาหาร บาร์", href: "/product#pack-ice" },
+  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056312/2024-12-28_u7vtkb.jpg", name: "น้ำแข็งหลอดเล็ก", use: "ใส่แก้วเครื่องดื่ม", href: "/product/small-tube-ice" },
+  { src: "https://img2.pic.in.th/pic/7hagRM4.webp", name: "น้ำแข็งหลอดใหญ่", use: "ละลายช้า คงความเย็นนาน", href: "/product/large-tube-ice" },
+  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056490/pon_n4emwj.jpg", name: "น้ำแข็งป่น", use: "เย็นเร็ว แช่อาหารสด", href: "/product/crushed-ice" },
+  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056654/songice_w1dc5w.jpg", name: "น้ำแข็งซอง", use: "สะดวกขนส่ง งานปาร์ตี้", href: "/product/bagged-ice" },
+  { src: "https://res.cloudinary.com/dlwgvzoyg/image/upload/v1775056750/dophin_i75auw.jpg", name: "น้ำแข็งแพ็ค", use: "พร้อมใช้ ร้านอาหาร บาร์", href: "/product/packaged-ice" },
 ];
 
 const services = [
